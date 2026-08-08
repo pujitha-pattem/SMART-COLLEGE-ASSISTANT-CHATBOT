@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart College Assistant - Admin Dashboard</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Font Awesome -->
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        background: #f4f7fc;
+      }
+
+      .container {
+        display: flex;
+        min-height: 100vh;
+      }
+
+      /* Sidebar */
+
+      .sidebar {
+        width: 250px;
+        background: #1e293b;
+        color: #fff;
+        position: fixed;
+        height: 100%;
+        overflow: auto;
+      }
+
+      .logo {
+        padding: 25px;
+        text-align: center;
+        background: #0f172a;
+      }
+
+      .logo h2 {
+        color: #38bdf8;
+      }
+
+      .sidebar ul {
+        list-style: none;
+      }
+
+      .sidebar ul li {
+        padding: 16px 22px;
+        cursor: pointer;
+        transition: 0.3s;
+        font-size: 17px;
+      }
+
+      .sidebar ul li i {
+        width: 30px;
+      }
+
+      .sidebar ul li:hover {
+        background: #2563eb;
+      }
+
+      /* Main */
+
+      .main {
+        margin-left: 250px;
+        width: calc(100% - 250px);
+        padding: 30px;
+      }
+
+      /* Sections */
+
+      .content {
+        display: none;
+      }
+
+      .content.active {
+        display: block;
+      }
+
+      .content h1 {
+        margin-bottom: 25px;
+        color: #1e293b;
+      }
+
+      /* Dashboard Cards */
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+      }
+
+      .card {
+        background: #fff;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+      }
+
+      .card:hover {
+        transform: translateY(-6px);
+      }
+
+      .card h2 {
+        color: #2563eb;
+        margin-bottom: 10px;
+      }
+
+      .card p {
+        color: #555;
+      }
+
+      /* Tables */
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      }
+
+      table th {
+        background: #2563eb;
+        color: #fff;
+        padding: 15px;
+      }
+
+      table td {
+        padding: 15px;
+        border-bottom: 1px solid #ddd;
+      }
+
+      table tr:hover {
+        background: #f1f5f9;
+      }
+
+      /* Buttons */
+
+      button {
+        background: #2563eb;
+        color: #fff;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-top: 15px;
+      }
+
+      button:hover {
+        background: #1d4ed8;
+      }
+
+      /* Form */
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+      }
+
+      /* Responsive */
+
+      @media (max-width: 768px) {
+        .sidebar {
+          width: 220px;
+        }
+
+        .main {
+          margin-left: 220px;
+          width: calc(100% - 220px);
+        }
+
+        .cards {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .sidebar {
+          width: 100%;
+          position: relative;
+          height: auto;
+        }
+
+        .main {
+          margin-left: 0;
+          width: 100%;
+        }
+
+        .sidebar ul li {
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="logo">
+          <h2>Smart College</h2>
+        </div>
+
+        <ul>
+          <li onclick="showSection('dashboard')">
+            <i class="fa-solid fa-house"></i> Dashboard
+          </li>
+
+          <li onclick="showSection('students')">
+            <i class="fa-solid fa-user-graduate"></i> Students
+          </li>
+
+          <li onclick="showSection('faculty')">
+            <i class="fa-solid fa-chalkboard-user"></i> Faculty
+          </li>
+
+          <li onclick="showSection('attendance')">
+            <i class="fa-solid fa-calendar-check"></i> Attendance
+          </li>
+
+          <li onclick="showSection('assignments')">
+            <i class="fa-solid fa-book"></i> Assignments
+          </li>
+
+          <li onclick="showSection('results')">
+            <i class="fa-solid fa-square-poll-vertical"></i> Results
+          </li>
+
+          <li onclick="showSection('placements')">
+            <i class="fa-solid fa-briefcase"></i> Placements
+          </li>
+
+          <li onclick="showSection('library')">
+            <i class="fa-solid fa-book-open"></i> Library
+          </li>
+
+          <li onclick="showSection('notices')">
+            <i class="fa-solid fa-bell"></i> Notices
+          </li>
+
+          <li onclick="showSection('events')">
+            <i class="fa-solid fa-calendar-days"></i> Events
+          </li>
+
+          <li onclick="showSection('complaints')">
+            <i class="fa-solid fa-comments"></i> Complaints
+          </li>
+
+          <li onclick="showSection('settings')">
+            <i class="fa-solid fa-gear"></i> Settings
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main">
+        <!-- Dashboard -->
+        <section id="dashboard" class="content active">
+          <h1>Dashboard</h1>
+
+          <div class="cards">
+            <div class="card">
+              <h2>1250</h2>
+              <p>Total Students</p>
+            </div>
+
+            <div class="card">
+              <h2>85</h2>
+              <p>Faculty</p>
+            </div>
+
+            <div class="card">
+              <h2>92%</h2>
+              <p>Attendance</p>
+            </div>
+
+            <div class="card">
+              <h2>215</h2>
+              <p>Placements</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Students -->
+        <section id="students" class="content">
+          <h1>Students</h1>
+
+          <table>
+            <tr>
+              <th>Roll No</th>
+              <th>Name</th>
+              <th>Department</th>
+            </tr>
+
+            <tr>
+              <td>CSE001</td>
+              <td>Rahul</td>
+              <td>CSE</td>
+            </tr>
+
+            <tr>
+              <td>CSE002</td>
+              <td>Priya</td>
+              <td>CSE</td>
+            </tr>
+          </table>
+        </section>
+
+        <!-- Faculty -->
+        <section id="faculty" class="content">
+          <h1>Faculty</h1>
+
+          <p>Faculty Management Section</p>
+        </section>
+
+        <!-- Attendance -->
+        <section id="attendance" class="content">
+          <h1>Attendance</h1>
+
+          <p>Attendance Details Here</p>
+        </section>
+
+        <!-- Assignments -->
+        <section id="assignments" class="content">
+          <h1>Assignments</h1>
+
+          <p>Assignments Uploaded by Faculty</p>
+        </section>
+
+        <!-- Results -->
+        <section id="results" class="content">
+          <h1>Results</h1>
+
+          <p>Semester Results Section</p>
+        </section>
+
+        <!-- Placements -->
+        <section id="placements" class="content">
+          <h1>Placements</h1>
+
+          <p>Placement Records</p>
+        </section>
+
+        <!-- Library -->
+        <section id="library" class="content">
+          <h1>Library</h1>
+
+          <p>Library Management</p>
+        </section>
+
+        <!-- Notices -->
+        <section id="notices" class="content">
+          <h1>Notices</h1>
+
+          <p>College Notices</p>
+        </section>
+
+        <!-- Events -->
+        <section id="events" class="content">
+          <h1>Events</h1>
+
+          <p>Upcoming College Events</p>
+        </section>
+
+        <!-- Complaints -->
+        <section id="complaints" class="content">
+          <h1>Complaints</h1>
+
+          <p>Complaint Management</p>
+        </section>
+
+        <!-- Settings -->
+        <section id="settings" class="content">
+          <h1>Settings</h1>
+
+          <p>Admin Settings</p>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      function showSection(id) {
+        let sections = document.querySelectorAll(".content");
+
+        sections.forEach(function (section) {
+          section.classList.remove("active");
+        });
+
+        document.getElementById(id).classList.add("active");
+      }
+    </script>
+  </body>
+</html>
